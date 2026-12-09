@@ -72,6 +72,8 @@ const regEmailInput = document.querySelector("#regEmailInput");
 const loginForm = document.querySelector("#loginForm");
 const loginEmailInput = document.querySelector("#loginEmailInput");
 const accountMessage = document.querySelector("#accountMessage");
+const resetDataBtn = document.querySelector("#resetDataBtn");
+const resetMessage = document.querySelector("#resetMessage");
 
 const checkoutSummary = document.querySelector("#checkoutSummary");
 const checkoutForm = document.querySelector("#checkoutForm");
@@ -280,6 +282,7 @@ function renderAccount() {
   } else {
     authBlock.classList.remove("hidden");
     profileBlock.classList.add("hidden");
+    resetMessage.textContent = "";
   }
 }
 
@@ -358,16 +361,16 @@ registerForm.addEventListener("submit", function (event) {
   let name = regNameInput.value.trim();
   let email = regEmailInput.value.trim().toLowerCase();
 
-  if (profile !== null) {
-    accountMessage.textContent = "Профиль уже создан. Войдите по своему email";
-    return;
-  }
   if (name.length < 2) {
     accountMessage.textContent = "Имя: минимум 2 символа";
     return;
   }
   if (email === "" || !regEmailInput.checkValidity()) {
     accountMessage.textContent = "Введите корректный email";
+    return;
+  }
+  if (profile !== null) {
+    accountMessage.textContent = "Профиль уже создан: " + profile.email + ". Войдите по этому email";
     return;
   }
 
@@ -402,6 +405,23 @@ logoutBtn.addEventListener("click", function () {
   accountMessage.textContent = "";
   renderAccount();
   showSection(accountSection, accountNavBtn);
+});
+
+resetDataBtn.addEventListener("click", function () {
+  localStorage.removeItem("os_profile");
+  localStorage.removeItem("os_cart");
+  localStorage.removeItem("os_orders");
+  profile = null;
+  isLoggedIn = false;
+  cart = [];
+  orders = [];
+  regNameInput.value = "";
+  regEmailInput.value = "";
+  loginEmailInput.value = "";
+  accountMessage.textContent = "";
+  renderAccount();
+  updateCart();
+  resetMessage.textContent = "Учебные данные сброшены. Можно зарегистрироваться заново";
 });
 
 checkoutBtn.addEventListener("click", function () {
