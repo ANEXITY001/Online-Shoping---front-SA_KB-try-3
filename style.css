@@ -1,0 +1,212 @@
+body {
+  margin: 0;
+  background-color: #0b0f19;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 720px;
+  max-width: 92%;
+  margin: 40px 0;
+  padding: 24px 28px;
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 4px;
+  color: #3b82f6;
+  letter-spacing: 1px;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: normal;
+  color: #9ca3af;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #60a5fa;
+  letter-spacing: 1px;
+}
+
+.section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #1f2937;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #2e3a4e;
+  border-radius: 8px;
+  background-color: #1f2937;
+  color: #e5e7eb;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover {
+  border-color: #3b82f6;
+}
+
+button.active {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #0b0f19;
+  font-weight: bold;
+}
+
+input {
+  padding: 8px 10px;
+  border: 1px solid #2e3a4e;
+  border-radius: 8px;
+  background-color: #0b0f19;
+  color: #e5e7eb;
+  font-size: 14px;
+  transition: 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+#searchInput {
+  width: 180px;
+}
+
+#minPriceInput, #maxPriceInput {
+  width: 90px;
+}
+
+#idInput, #cartIdInput {
+  width: 80px;
+}
+
+#counter {
+  margin: 14px 0 8px;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.panel {
+  background-color: #0b0f19;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 14px 18px;
+  text-align: left;
+  white-space: pre-line;
+  line-height: 1.9;
+  min-height: 24px;
+}
+
+.message {
+  min-height: 18px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+.message.ok {
+  color: #60a5fa;
+}
+
+.cart-controls {
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.totals {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+.totals p {
+  margin: 0;
+}
+
+#totalSum {
+  color: #3b82f6;
+}
+
+.hidden {
+  display: none;
+}
+
+.nav {
+  margin-bottom: 20px;
+}
+
+.checkout-row {
+  margin-top: 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto 16px;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 4px 0;
+}
+
+.payment-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  width: auto;
+  accent-color: #3b82f6;
+}
+
+#checkoutSummary {
+  margin-bottom: 12px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}

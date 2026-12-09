@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Online Shopping</h1>
+    <h2>Каталог товаров</h2>
+
+    <div class="buttons nav">
+      <button id="catalogNavBtn" class="active">Каталог</button>
+      <button id="cartNavBtn">Корзина</button>
+      <button id="accountNavBtn">Личный кабинет</button>
+      <button id="historyNavBtn">История заказов</button>
+    </div>
+
+    <div id="catalogSection">
+      <div class="buttons">
+        <button id="allBtn" class="active">Все товары</button>
+        <button id="electronicsBtn">Электроника</button>
+        <button id="clothesBtn">Одежда</button>
+        <button id="homeBtn">Дом</button>
+      </div>
+
+      <div class="buttons">
+        <input id="searchInput" type="text" placeholder="Поиск по названию">
+        <input id="minPriceInput" type="text" placeholder="Цена от">
+        <input id="maxPriceInput" type="text" placeholder="Цена до">
+        <button id="applyBtn">Применить</button>
+        <button id="resetBtn">Сбросить фильтры</button>
+      </div>
+      <p id="filterMessage" class="message"></p>
+
+      <div class="buttons">
+        <button id="ascBtn">По возрастанию</button>
+        <button id="descBtn">По убыванию</button>
+      </div>
+
+      <p id="counter">Всего товаров: 0</p>
+      <div id="catalog" class="panel"></div>
+
+      <div class="section">
+        <h3>Информация о товаре</h3>
+        <div class="buttons">
+          <input id="idInput" type="text" placeholder="ID товара">
+          <button id="detailsBtn">Подробнее</button>
+          <button id="addBtn">Добавить в корзину</button>
+        </div>
+        <div id="productInfo" class="panel">Товар не выбран</div>
+        <p id="detailsMessage" class="message"></p>
+      </div>
+    </div>
+
+    <div id="cartSection" class="hidden">
+      <h3>Корзина</h3>
+      <div id="cartList" class="panel">Корзина пуста</div>
+      <div class="buttons cart-controls">
+        <input id="cartIdInput" type="text" placeholder="ID товара">
+        <button id="plusBtn">+</button>
+        <button id="minusBtn">−</button>
+        <button id="removeBtn">Удалить</button>
+        <button id="clearBtn">Очистить корзину</button>
+      </div>
+      <p id="cartMessage" class="message"></p>
+      <p id="orderSuccess" class="message ok"></p>
+      <div class="totals">
+        <p id="positionsCount">Позиций: 0</p>
+        <p id="unitsCount">Единиц: 0</p>
+        <p id="totalSum">ИТОГО: 0 ₽</p>
+      </div>
+      <div class="buttons checkout-row">
+        <button id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </div>
+
+    <div id="checkoutSection" class="hidden">
+      <h3>Оформление заказа</h3>
+      <div id="checkoutSummary" class="panel"></div>
+      <form id="checkoutForm">
+        <input id="recipientInput" type="text" placeholder="Имя получателя">
+        <input id="addressInput" type="text" placeholder="Адрес доставки">
+        <div class="payment-row">
+          <label><input type="radio" name="payment" value="Debit"> Debit</label>
+          <label><input type="radio" name="payment" value="Credit"> Credit</label>
+        </div>
+        <p id="checkoutMessage" class="message"></p>
+        <div class="buttons">
+          <button type="submit">Подтвердить заказ</button>
+          <button type="button" id="backToCartBtn">Назад в корзину</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="accountSection" class="hidden">
+      <div id="authBlock">
+        <h3>Регистрация</h3>
+        <form id="registerForm">
+          <input id="regNameInput" type="text" placeholder="Имя">
+          <input id="regEmailInput" type="email" placeholder="Email">
+          <button type="submit">Зарегистрироваться</button>
+        </form>
+        <h3>Вход</h3>
+        <form id="loginForm">
+          <input id="loginEmailInput" type="email" placeholder="Email">
+          <button type="submit">Войти</button>
+        </form>
+        <p id="accountMessage" class="message"></p>
+      </div>
+      <div id="profileBlock" class="hidden">
+        <h3>Личный кабинет</h3>
+        <div id="profileInfo" class="panel"></div>
+        <div class="buttons checkout-row">
+          <button id="logoutBtn">Выйти</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="historySection" class="hidden">
+      <h3>История заказов</h3>
+      <div id="historyList" class="panel"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
